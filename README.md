@@ -1,23 +1,42 @@
-<<<<<<< HEAD
-# React + Vite
+# 🚀 InnoVexiya (HackSagon Project)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository is created for the HackSagon hackathon.
+We’ll be building our project from scratch during the event based on the problem statement provided.
 
-Currently, two official plugins are available:
+Our aim is simple — to create something useful, practical, and impactful using modern web technologies.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🧠 About the Project
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Right now, the project idea is yet to be finalized and will be updated once the problem statement is revealed during the hackathon.
 
-Note: This will impact Vite dev & build performances.
+We plan to focus on:
 
-## Expanding the ESLint configuration
+* Solving a real-world problem
+* Keeping the solution simple and user-friendly
+* Building something meaningful within limited time
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# InnoVexiya
-This repository is created for the HackSagon hackathon. We’ll be building our project from scratch during the event based on the problem statement provided. The goal is to create something useful, simple, and impactful using modern web technologies.
->>>>>>> 3226814dbb22ecdc9543d78e306098c29d873b78
+---
+
+## 👥 Team Members
+
+* Vansh Kumar
+* Keshav Kumar
+* Aakash Kumar Singh
+* Rahul Singh
+
+---
+
+## 🚧 Project Status
+
+🚀 Initial setup completed
+🔨 Development will begin during the hackathon
+
+---
+
+## 📌 Notes
+
+* This project is being built entirely during the hackathon.
+* All progress will be tracked through meaningful and regular commits.
+* No pre-built solutions are used — everything is developed during the event.
