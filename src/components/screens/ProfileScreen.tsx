@@ -86,7 +86,7 @@ const ProfileScreen = () => {
       <div className="glass-card p-5 space-y-4 animate-float-up" style={{ animationDelay: "0.1s" }}>
         <div className="flex items-center justify-between">
           <Droplets className="w-7 h-7 text-primary" />
-          <span className="text-[10px] font-bold tracking-wider px-3 py-1 rounded-full bg-error-glow/20 text-error-glow">CRITICAL</span>
+          <span className="text-[10px] font-bold tracking-wider px-3 py-1 rounded-full bg-error-glow/20 text-error-glow">Blood group</span>
         </div>
         {editing ? (
           <div className="space-y-1">
