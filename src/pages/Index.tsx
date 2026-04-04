@@ -2,17 +2,20 @@ import { useState, useEffect } from "react";
 import { useUser } from "@/context/UserContext";
 import AppHeader from "@/components/AppHeader";
 import BottomNav from "@/components/BottomNav";
+import LoginScreen from "@/components/screens/LoginScreen";
 import Sidebar from "@/components/Sidebar";
 import SOSScreen from "@/components/screens/SOSScreen";
 import ProfileScreen from "@/components/screens/ProfileScreen";
-
-
+import OnboardingScreen from "@/components/screens/OnboardingScreen";
+import DocumentsScreen from "@/components/screens/DocumentsScreen";
+import HospitalsScreen from "@/components/screens/HospitalsScreen";
+import RemindersScreen from "@/components/screens/RemindersScreen";
 const Index = () => {
   const { isLoggedIn, isOnboarded } = useUser();
   const [screen, setScreen] = useState("sos");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  // Initialize theme - light by default
+
   useEffect(() => {
     const saved = localStorage.getItem("theme");
     if (saved === "dark") {
@@ -21,13 +24,17 @@ const Index = () => {
       document.documentElement.classList.remove("dark");
     }
   }, []);
-
+  if (!isLoggedIn) return <LoginScreen />;
+  if (!isOnboarded) return <OnboardingScreen />;
 
 
   const renderScreen = () => {
     switch (screen) {
       case "sos": return <SOSScreen />;
       case "profile": return <ProfileScreen />;
+      case "documents": return <DocumentsScreen />;
+      case "hospitals": return <HospitalsScreen />;
+       case "reminders": return <RemindersScreen />;
 
       default: return <SOSScreen />;
     }
