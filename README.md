@@ -1,42 +1,75 @@
-# 🚀 InnoVexiya (HackSagon Project)
+# React + TypeScript + Vite
 
-This repository is created for the HackSagon hackathon.
-We’ll be building our project from scratch during the event based on the problem statement provided.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Our aim is simple — to create something useful, practical, and impactful using modern web technologies.
+Currently, two official plugins are available:
 
----
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## 🧠 About the Project
+## React Compiler
 
-Right now, the project idea is yet to be finalized and will be updated once the problem statement is revealed during the hackathon.
+The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
 
-We plan to focus on:
+Note: This will impact Vite dev & build performances.
 
-* Solving a real-world problem
-* Keeping the solution simple and user-friendly
-* Building something meaningful within limited time
+## Expanding the ESLint configuration
 
----
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-## 👥 Team Members
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-* Vansh Kumar
-* Keshav Kumar
-* Aakash Kumar Singh
-* Rahul Singh
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
----
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
 
-## 🚧 Project Status
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-🚀 Initial setup completed
-🔨 Development will begin during the hackathon
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
----
-
-## 📌 Notes
-
-* This project is being built entirely during the hackathon.
-* All progress will be tracked through meaningful and regular commits.
-* No pre-built solutions are used — everything is developed during the event.
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
