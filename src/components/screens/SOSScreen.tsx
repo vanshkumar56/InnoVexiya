@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { Phone, MapPin, Navigation, Stethoscope, Signal, FileText } from "lucide-react";
+import { Phone, MapPin, Navigation, Stethoscope, Signal } from "lucide-react";
 import { useUser } from "@/context/UserContext";
 
 const SOSScreen = () => {
@@ -7,8 +7,18 @@ const SOSScreen = () => {
   const [sosActive, setSosActive] = useState(false);
   const [countdown, setCountdown] = useState(3);
   const [counting, setCounting] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const callEmergencyContact = () => {
+    const emergencyNumber = profile.emergencyContact.number;
+    if (emergencyNumber) {
+      console.log(`SOS ALERT: Calling ${profile.emergencyContact.name} (${emergencyNumber})`);
+      window.open(`tel:${emergencyNumber}`);
+    } else {
+      console.log("SOS ALERT: No emergency contact set, calling 911");
+      window.open("tel:911");
+    }
+  };
 
   const startSOS = () => {
     setCounting(true);
@@ -21,10 +31,8 @@ const SOSScreen = () => {
         clearInterval(countdownRef.current!);
         setCounting(false);
         setSosActive(true);
-        // Simulate sending email to emergency contact
-        if (profile.emergencyContact.name) {
-          console.log(`SOS ALERT sent to ${profile.emergencyContact.name} (${profile.emergencyContact.number})`);
-        }
+        // INSTANTLY call emergency contact — no delay after countdown
+        callEmergencyContact();
       }
     }, 1000);
   };
@@ -55,7 +63,7 @@ const SOSScreen = () => {
         </h1>
         <p className="text-on-surface-variant text-sm font-body">
           {sosActive
-            ? `Alert sent to ${profile.emergencyContact.name || "emergency contacts"}. Stay calm.`
+            ? `Calling ${profile.emergencyContact.name || "emergency services"}. Stay calm.`
             : counting
             ? "Release to cancel"
             : "Hold the button for 3 seconds"}
