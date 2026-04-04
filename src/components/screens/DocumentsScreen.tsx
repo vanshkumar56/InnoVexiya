@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
-import { Upload, FileText, Search, Trash2, Pencil, Check, X } from "lucide-react";
+// CHANGED: Added Download icon import for the new download button
+import { Upload, FileText, Search, Trash2, Pencil, Check, X, Download } from "lucide-react";
 
 interface Doc {
   id: string;
@@ -45,6 +46,15 @@ const DocumentsScreen = () => {
   };
 
   const handleDelete = (id: string) => saveDocs(docs.filter((d) => d.id !== id));
+
+  const handleDownload = (doc: Doc) => {
+    const link = document.createElement("a");
+    link.href = doc.dataUrl;
+    link.download = doc.name; 
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   const handleRename = (id: string) => {
     if (!editName.trim()) return;
@@ -129,8 +139,16 @@ const DocumentsScreen = () => {
                 </>
               )}
             </div>
+            {/* CHANGED: Added download button before rename and delete buttons */}
             {editingId !== doc.id && (
               <div className="flex items-center gap-1 shrink-0">
+                <button
+                  onClick={() => handleDownload(doc)}
+                  className="p-2 rounded-lg hover:bg-primary/10 text-on-surface-variant hover:text-primary transition-colors"
+                  title="Download"
+                >
+                  <Download className="w-4 h-4" />
+                </button>
                 <button
                   onClick={() => { setEditingId(doc.id); setEditName(doc.name); }}
                   className="p-2 rounded-lg hover:bg-accent/50 text-on-surface-variant hover:text-foreground transition-colors"
